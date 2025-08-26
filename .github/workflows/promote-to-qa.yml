@@ -193,7 +193,7 @@ jobs:
             "quote_service_image": "evidencetrial.jfrog.io/commons-qa-docker-local/quoteofday:${{ steps.get-images.outputs.quote_image_tag }}",
             "translation_service_image": "evidencetrial.jfrog.io/commons-qa-docker-local/ai-translate:${{ steps.get-images.outputs.translation_image_tag }}",
             "environment": "qa",
-            "status": "$(if [ -f e2e-tests/cypress/results/results.json ]; then echo 'completed'; else echo 'failed'; fi)"
+            "status": "$(if [ -f e2e-tests/cypress-results.json ]; then echo 'completed'; else echo 'failed'; fi)"
           },
           "services": {
             "quote_service": {
@@ -205,7 +205,7 @@ jobs:
               "health": "$(curl -s http://localhost:8000/health | jq -r '.status' 2>/dev/null || echo 'unknown')"
             }
           },
-                      "test_results": $(cat e2e-tests/cypress/results/results.json 2>/dev/null || echo '{"runs": [{"stats": {"tests": 0, "passes": 0, "failures": 0, "duration": 0}}]}')
+                      "test_results": $(cat e2e-tests/cypress-results.json 2>/dev/null || echo '{"runs": [{"stats": {"tests": 0, "passes": 0, "failures": 0, "duration": 0}}]}')
         }
         EOF
         
@@ -214,8 +214,18 @@ jobs:
 
     - name: Create evidence from the e2e test results
       run: |
+        # Check if results file exists and copy it to a known location
+        if [ -f "e2e-tests/cypress-results.json" ]; then
+          echo "✅ Cypress results file found"
+          cp e2e-tests/cypress-results.json cypress-results.json
+          cat cypress-results.json
+        else
+          echo "❌ Cypress results file not found, creating empty results"
+          echo '{"runs": [{"stats": {"tests": 0, "passes": 0, "failures": 0, "duration": 0}}]}' > cypress-results.json
+        fi
+        
         jf evd create --release-bundle quotopia --release-bundle-version ${{ steps.get-latest-dev-version.outputs.latest_dev_version }} \
-          --predicate e2e-tests/cypress/results/results.json --provider-id cypress --predicate-type https://cypress.io/evidence/e2e/v1
+          --predicate cypress-results.json --provider-id cypress --predicate-type https://cypress.io/evidence/e2e/v1
           
 
     - name: Cleanup
