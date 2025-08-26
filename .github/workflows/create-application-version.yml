@@ -14,7 +14,7 @@ jobs:
         with:
           version: latest
         env:
-          JF_URL: ${{ vars.JF_URL }}
+          JF_URL: https://evidencetrial.jfrog.io
           JF_USER: ${{ vars.JF_USER }}
           JF_ACCESS_TOKEN: ${{ secrets.JF_ACCESS_TOKEN }}
           APP_ID: swmpup
