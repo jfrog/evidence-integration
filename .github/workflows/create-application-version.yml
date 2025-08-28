@@ -80,9 +80,9 @@ jobs:
       - name: Promote application to DEV
         run: |
           APP_VER=${{ steps.create_app_ver.outputs.app_ver }}
-          STATUS_CODE=$(curl -s -w "%{http_code}" -X POST -H "Authorization: Bearer $JF_ACCESS_TOKEN" -d "{\"target_stage\":\"DEV\"}" "$JF_URL/apptrust/api/v1/applications/$APP_ID/versions/$APP_VER/promote")
+          STATUS_CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST -H "Authorization: Bearer $JF_ACCESS_TOKEN" -d "{\"target_stage\":\"DEV\"}" "$JF_URL/apptrust/api/v1/applications/$APP_ID/versions/$APP_VER/promote")
           echo "STATUS_CODE=$STATUS_CODE"
-          if [ "200" != "$STATUS_CODE" -a "201" != "$STATUS_CODE" ]; then 
+          if [ "200" != "$STATUS_CODE" -a "201" != "$STATUS_CODE" -a 202 != "$STATUS_CODE" ]; then 
               echo "Status code is not 200 or 201: $STATUS_CODE"
               exit 1
           fi
