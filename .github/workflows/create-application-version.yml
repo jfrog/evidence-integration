@@ -26,6 +26,7 @@ jobs:
           BUILD_RESPONSE=$(curl -s -X GET \
             -H "Authorization: Bearer ${{ secrets.JF_ACCESS_TOKEN }}" \
             "${{ vars.JF_URL }}/artifactory/api/build/quoteofday")
+          echo $JF_URL $BUILD_RESPONSE 
           LATEST_QUOTEOFDAY_BUILD_NUMBER=$(echo "$BUILD_RESPONSE" | \
             jq -r '.buildsNumbers | sort_by(.started) | reverse | .[0].uri | ltrimstr("/")')
           
