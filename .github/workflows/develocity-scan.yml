@@ -1,4 +1,4 @@
-name: Build, Deploy & Publish Provenance
+name: Develocity
 
 on:
 push:
