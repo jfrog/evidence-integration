@@ -1,16 +1,16 @@
 name: Develocity
 
 on:
-push:
-branches:
-- main
+  push:
+    branches:
+      - main
 
 jobs:
-build-and-publish-provenance:
-runs-on: ubuntu-latest
-permissions:
-id-token: write
-contents: read
+  build-and-publish-provenance:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
 
 steps:
   - name: Checkout Code
