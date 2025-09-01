@@ -115,6 +115,8 @@ jobs:
           --image-file build-metadata --build-name quoteofday --build-number ${{ github.run_number }} 
 
     - name: Evidence on docker image
+      env:
+        SONAR_TOKEN: ${{ secrets.SONARQUBE_TOKEN }}
       run: |
         echo "🔍 Creating evidence on docker image..."
         cd quoteofday
