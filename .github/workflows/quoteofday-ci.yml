@@ -14,7 +14,7 @@ jobs:
   build-and-test:
     name: Build and Test Java
     # runs-on: self-hosted
-    runs-on: mishas-mac
+    runs-on: ubuntu-latest
     env:
       JFROG_CLI_KEY_ALIAS: ${{ vars.JFROG_CLI_KEY_ALIAS }}
       JFROG_CLI_SIGNING_KEY: ${{ secrets.JFROG_CLI_SIGNING_KEY }}
@@ -47,8 +47,7 @@ jobs:
     - name: Setup JFrog CLI
       uses: jfrog/setup-jfrog-cli@v4
       with:
-        version: 2.78.3
-        custom-server-id: evidence-demo
+        version: 2.78.8
       env:
         JF_URL: ${{ vars.JF_URL }}
         JF_USER: ${{ vars.JF_USER }}
@@ -57,7 +56,7 @@ jobs:
     - name: Setup Maven
       run: |
         jf mvnc --server-id-resolve evidence-demo --server-id-deploy evidence-demo --repo-resolve-releases evidence-demo-libs-release --repo-resolve-snapshots evidence-demo-libs-snapshot --repo-deploy-releases evidence-demo-libs-release --repo-deploy-snapshots evidence-demo-libs-snapshot
-      
+
     - name: Build and Deploy to Artifactory
       run: |
         cd quoteofday
