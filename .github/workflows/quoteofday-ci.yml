@@ -81,10 +81,11 @@ jobs:
       with:
         projectBaseDir: quoteofday/
         args: >
-          -Dsonar.organization=my-evidence-test-org1
-          -Dsonar.projectKey=sonar-evidence-integration
+          -Dsonar.organization=my-evidence-test-org
+          -Dsonar.projectKey=setup-jfrog-cli
           -Dsonar.java.binaries=target/classes
           -Dsonar.qualitygate.wait=false
+          -Dsonar.branch.name=master
 
     - name: Create Test Evidence JSON
       run: |
