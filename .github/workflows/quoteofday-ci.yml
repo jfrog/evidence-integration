@@ -81,7 +81,7 @@ jobs:
       with:
         projectBaseDir: quoteofday/
         args: >
-          -Dsonar.organization=my-evidence-test-org
+          -Dsonar.organization=my-evidence-test-org1
           -Dsonar.projectKey=setup-jfrog-cli
           -Dsonar.java.binaries=target/classes
           -Dsonar.qualitygate.wait=false
