@@ -77,14 +77,13 @@ jobs:
       uses: SonarSource/sonarqube-scan-action@v5
       continue-on-error: true  # Don't fail build on SonarCloud quality gate issues
       env:
-          SONAR_TOKEN: ${{ secrets.SONARQUBE_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       with:
         projectBaseDir: quoteofday/
         args: >
           -Dsonar.projectKey=my-evidence-test-org1_evidence-integration
           -Dsonar.java.binaries=target/classes
           -Dsonar.qualitygate.wait=false
-          -Dsonar.token=$SONAR_TOKEN
 
     - name: Create Test Evidence JSON
       run: |
