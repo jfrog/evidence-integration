@@ -203,21 +203,18 @@ jobs:
       - name: Get Maven Artifact SHA256 from Build Info
         id: get_maven_sha256
         run: |
-          # The artifactId is the name of the Maven artifact from the pom.xml
+          # The artifactId and version are based on the Maven build
           ARTIFACT_ID=$(grep -oP '(?<=<artifactId>).*?(?=</artifactId>)' quoteofday/pom.xml | head -1)
-          
-          # The version is a combination of the base version from the pom and the GitHub run number
-          VERSION=$(grep -oP '(?<=<version>).*?(?=</version>)' quoteofday/pom.xml | head -1 | sed "s/-SNAPSHOT/-${{ github.run_number }}/g")
+          VERSION="1.0.0-${{ github.run_number }}"
+          ARTIFACT_FILENAME="${ARTIFACT_ID}-${VERSION}.jar"
 
           echo "Getting build info for build: quoteofday, number: ${{ github.run_number }}"
           
           # Use JFrog CLI to call the Artifactory REST API
-          # We use a project of 'default' as specified in the original API documentation.
-          RESPONSE=$(jf rt curl -X GET "api/build/quoteofday/${{ github.run_number }}?project=default")
+          RESPONSE=$(jf rt curl -X GET "api/build/quoteofday/${{ github.run_number }}")
 
-          # Parse the response to find the SHA256 of the specific JAR artifact.
-          # We select the artifact where the ID starts with our specific artifactId and version.
-          SHA256=$(echo "${RESPONSE}" | jq -r ".buildInfo.modules[].artifacts[] | select(.id | startswith(\"${ARTIFACT_ID}:${VERSION}\")) | .sha256")
+          # Parse the response to find the SHA256 of the JAR artifact using its unique filename.
+          SHA256=$(echo "${RESPONSE}" | jq -r ".buildInfo.modules[].artifacts[] | select(.name == \"${ARTIFACT_FILENAME}\") | .sha256")
 
           if [ -z "$SHA256" ]; then
             echo "Failed to retrieve SHA256 digest for JAR artifact from Build Info."
@@ -237,7 +234,6 @@ jobs:
           build-scan-queries: 'value:"CI run=${{ github.run_id }}"'
           
           subject-type: jar
-          # We assume the groupId is "com.example" from the build info provided earlier.
           subject-namespace: com.example
           subject-name: ${{ steps.get_maven_sha256.outputs.artifact_id }}
           subject-version: 1.0.0-${{ github.run_number }}
