@@ -81,6 +81,7 @@ jobs:
       with:
         projectBaseDir: quoteofday/
         args: >
+          -Dsonar.organization=my-evidence-test-org1
           -Dsonar.projectKey=my-evidence-test-org1_evidence-integration
           -Dsonar.java.binaries=target/classes
           -Dsonar.qualitygate.wait=false
