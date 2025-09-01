@@ -86,6 +86,7 @@ jobs:
           -Dsonar.java.binaries=target/classes
           -Dsonar.qualitygate.wait=false
           -Dsonar.branch.name=master
+          -Dsonar.token=$SONAR_TOKEN
 
     - name: Create Test Evidence JSON
       run: |
