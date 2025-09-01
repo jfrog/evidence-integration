@@ -2,18 +2,18 @@ const { defineConfig } = require('cypress')
 
 module.exports = defineConfig({
   e2e: {
-    baseUrl: 'http://quote-service:8080',
+    baseUrl: 'http://localhost:8001',
     supportFile: 'cypress/support/e2e.js',
     specPattern: 'cypress/e2e/**/*.cy.js',
     video: false,
     screenshotOnRunFailure: false,
-    reporter: 'json',
+    reporter: 'mocha-multi-reporters',
     reporterOptions: {
-      outputFile: 'cypress-results.json'
+      configFile: 'reporter-config.json'
     },
     env: {
-      quoteServiceUrl: 'http://quote-service:8080',
-      translationServiceUrl: 'http://translation-service:8000'
+      quoteServiceUrl: 'http://localhost:8001',
+      translationServiceUrl: 'http://localhost:8002'
     },
     // Performance optimizations
     defaultCommandTimeout: 10000,
