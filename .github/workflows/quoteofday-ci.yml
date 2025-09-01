@@ -13,7 +13,6 @@ env:
 jobs:
   build-and-test:
     name: Build and Test Java
-    # runs-on: self-hosted
     runs-on: ubuntu-latest
     env:
       JFROG_CLI_KEY_ALIAS: ${{ vars.JFROG_CLI_KEY_ALIAS }}
