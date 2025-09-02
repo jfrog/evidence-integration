@@ -3,9 +3,6 @@
     <url>https://develocity-field.gradle.com</url>
   </server>
   <buildScan>
-    <publishing>
-      <onlyIf>true</onlyIf>
-    </publishing>
-    <backgroundBuildScanUpload>false</backgroundBuildScanUpload>
+    <backgroundBuildScanUpload>#{env['CI'] == null}</backgroundBuildScanUpload>
   </buildScan>
 </develocity>
