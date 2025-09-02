@@ -107,7 +107,7 @@ jobs:
       with:
         attestation-publisher-url: 'https://develocity-provenance-governor.sdlc-demo.gradle.com'
         tenant: default
-        build-scan-queries: 'value:"CI run=${{ github.run_id }}"'
+        build-scan-queries: 'value:"CI_run=${{ github.run_id }}"'
         subject-type: jar
         subject-namespace: com.example
         subject-name: quote-of-day-service
