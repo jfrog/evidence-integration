@@ -76,7 +76,7 @@ jobs:
     - name: Get artifact SHA256
       id: get_sha256
       run: |
-        ARTIFACT_PATH="com/example/quoteofday/quoteofday-service/1.0.0-${{ github.run_number }}/quoteofday-service-1.0.0-${{ github.run_number }}.jar"
+        ARTIFACT_PATH="com/example/quoteofday-service/1.0.0-${{ github.run_number }}/quoteofday-service-1.0.0-${{ github.run_number }}.jar"
         JF_URL=${{ vars.JF_URL }}
         REPO_KEY="evidence-demo-libs-release"
         API_ENDPOINT="${JF_URL}/artifactory/api/storage/${REPO_KEY}/${ARTIFACT_PATH}"
