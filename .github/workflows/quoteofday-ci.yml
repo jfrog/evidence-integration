@@ -73,6 +73,45 @@ jobs:
         # Build and deploy to Artifactory
         jf mvn deploy -q --batch-mode --no-transfer-progress --build-name quoteofday --build-number ${{ github.run_number }} 
 
+    - name: Get artifact SHA256
+      id: get_sha256
+      run: |
+        ARTIFACT_PATH="com/example/quoteofday/quoteofday-service/1.0.0-${{ github.run_number }}/quoteofday-service-1.0.0-${{ github.run_number }}.jar"
+        JF_URL=${{ vars.JF_URL }}
+        REPO_KEY="evidence-demo-libs-release"
+        API_ENDPOINT="${JF_URL}/artifactory/api/storage/${REPO_KEY}/${ARTIFACT_PATH}"
+        JF_USER=${{ vars.JF_USER }}
+        JF_ACCESS_TOKEN=${{ secrets.JF_ACCESS_TOKEN }}
+
+        echo "Fetching artifact info from: ${API_ENDPOINT}"
+
+        response=$(curl -s -u "${JF_USER}:${JF_ACCESS_TOKEN}" "${API_ENDPOINT}")
+        echo "API Response: ${response}"
+
+        SHA256=$(echo "${response}" | jq -r '.checksums.sha256')
+
+        if [[ -z "$SHA256" || "$SHA256" == "null" ]]; then
+          echo "Error: Could not retrieve SHA256 checksum."
+          exit 1
+        fi
+
+        echo "Retrieved SHA256: ${SHA256}"
+        echo "sha256=${SHA256}" >> $GITHUB_OUTPUT
+
+    - name: Gradle Develociity Scan
+      uses: gradle/develocity-provenance-governor-actions/publish@v0.5.0
+      with:
+        attestation-publisher-url: 'https://develocity-provenance-governor.sdlc-demo.gradle.com'
+        tenant: default
+        build-scan-queries: 'value:"CI run=${{ github.run_id }}"'
+        subject-type: jar
+        subject-namespace: com.example
+        subject-name: quote-of-day-service
+        subject-version: 1.0.0-${{ github.run_number }}
+        subject-digest: ${{ steps.get_sha256.outputs.sha256 }}
+        subject-repository-url: ${{ env.JF_URL }}/evidence-demo-libs-release
+        
+
     - name: Compile java for Sonar scan
       run: |
         cd quoteofday
