@@ -75,7 +75,7 @@ jobs:
         echo "📦 Updated version to 1.0.0-${{ github.run_number }}"
         
         # Build and deploy to Artifactory
-        jf mvn deploy -q --batch-mode --no-transfer-progress --build-name quoteofday --build-number ${{ github.run_number }} -Dscan
+        jf mvn deploy -q --batch-mode --no-transfer-progress --build-name quoteofday --build-number ${{ github.run_number }} -Ddevelocity.scan.tag="CI run=${{ github.run_id }}"
     - name: Get artifact SHA256
       id: get_sha256
       run: |
