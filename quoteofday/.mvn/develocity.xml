@@ -4,8 +4,8 @@
   </server>
   <buildScan>
     <publishing>
-      <onlyIf>true</onlyIf>
+      <onlyIf><![CDATA[env['CI'] != null]]></onlyIf>
     </publishing>
-    <backgroundBuildScanUpload>#{env['CI'] == null}</backgroundBuildScanUpload>
+    <backgroundBuildScanUpload>false</backgroundBuildScanUpload>
   </buildScan>
 </develocity>
