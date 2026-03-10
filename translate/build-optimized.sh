@@ -47,7 +47,7 @@ docker buildx build \
     --cache-to type=local,dest=/tmp/.buildx-cache-new,mode=max \
     --build-arg HF_HUB_ETAG_TIMEOUT=86400 \
     --build-arg HF_HUB_DOWNLOAD_TIMEOUT=86400 \
-    --build-arg HF_ENDPOINT=https://apptrustswampup.jfrog.io/artifactory/api/huggingfaceml/dev-huggingfaceml-remote \
+    --build-arg HF_ENDPOINT=${HF_ENDPOINT:?"HF_ENDPOINT must be set (e.g. https://<your-server>.jfrog.io/artifactory/api/huggingfaceml/<repo-name>)"} \
     --build-arg HF_TOKEN=${HF_TOKEN} \
     --tag ${IMAGE_NAME}:${BUILD_NUMBER} \
     --tag ${LATEST_IMAGE} \

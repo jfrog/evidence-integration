@@ -17,8 +17,8 @@ spec:
     spec:
       containers:
       - name: quotopia-ui-container
-        image: apptrustswampup.jfrog.io/quotopia-prod-docker/quotopia-ui:63 
+        image: <your-server>.jfrog.io/quotopia-prod-docker/quotopia-ui:63 
         ports:
         - containerPort: 80
       imagePullSecrets:
-        - name: apptrustswampup
+        - name: <your-jfrog-secret>

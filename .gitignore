@@ -77,8 +77,8 @@ bin/
 /nbdist/
 /.nb-gradle/
 
-# VS Code (keeping workspace settings for team collaboration)
-# .vscode/
+# VS Code
+.vscode/
 
 # Mac
 .DS_Store
@@ -201,4 +201,23 @@ Thumbs.db
 
 
 sonar.result.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.eggs/
+*.egg
+.pytest_cache/
+.mypy_cache/
+venv/
+.venv/
+dist/
+
+# Develocity
+.mvn/.develocity/
+
+# Act temporary secrets
+.temp-secrets
 

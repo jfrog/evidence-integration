@@ -408,7 +408,7 @@ For detailed information about each component, refer to the individual README fi
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the individual component README files for specific licensing information.
+This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
 
 ## 🤝 Contributing
 

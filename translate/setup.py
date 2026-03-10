@@ -11,7 +11,7 @@ setup(
     description="A REST API service for English to French and Hebrew translation using Hugging Face models",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/jfrog/evidence-demo",
+    url="https://github.com/jfrog/evidence-integration",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 4 - Beta",

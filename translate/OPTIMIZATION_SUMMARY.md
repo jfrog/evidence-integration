@@ -41,7 +41,7 @@
 ```bash
 HF_HUB_ETAG_TIMEOUT=86400
 HF_HUB_DOWNLOAD_TIMEOUT=86400
-HF_ENDPOINT=https://apptrustswampup.jfrog.io/artifactory/api/huggingfaceml/dev-huggingfaceml-remote
+HF_ENDPOINT=https://<your-server>.jfrog.io/artifactory/api/huggingfaceml/<repo-name>
 HF_TOKEN=[REDACTED]
 ```
 
