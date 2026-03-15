@@ -1,3 +1,5 @@
+// © JFrog Ltd. 2025
+
 describe('Quote Service E2E Tests', () => {
   const quoteServiceUrl = Cypress.env('quoteServiceUrl')
 

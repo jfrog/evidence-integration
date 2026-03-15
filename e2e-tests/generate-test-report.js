@@ -1,3 +1,5 @@
+// © JFrog Ltd. 2025
+
 #!/usr/bin/env node
 
 const fs = require('fs');

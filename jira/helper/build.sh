@@ -1,4 +1,5 @@
 #!/bin/bash
+# © JFrog Ltd. 2025
 
 # Build script for JIRA transition checker
 # This script checks if the main binary exists and builds it if it doesn't

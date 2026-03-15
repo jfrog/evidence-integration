@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# © JFrog Ltd. 2025
+
 """
 Dependency Analysis Script for AI Translate Service
 Analyzes package sizes and suggests optimizations to reduce disk space usage.

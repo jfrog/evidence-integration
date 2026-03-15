@@ -1,4 +1,6 @@
 #!/bin/bash
+# © JFrog Ltd. 2025
+
 set -e
 
 echo "🚀 Starting E2E test setup..."

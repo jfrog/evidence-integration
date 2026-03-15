@@ -1,3 +1,5 @@
+// © JFrog Ltd. 2025
+
 package com.example.quotefday.controller;
 
 import com.example.quotefday.model.Quote;

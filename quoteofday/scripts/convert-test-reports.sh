@@ -1,4 +1,5 @@
 #!/bin/bash
+# © JFrog Ltd. 2025
 
 # Convert Surefire XML test reports to JSON format
 # Usage: ./convert-test-reports.sh [input_dir] [output_file]

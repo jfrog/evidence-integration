@@ -1,3 +1,5 @@
+# © JFrog Ltd. 2025
+
 """
 Tests for the translation service
 """

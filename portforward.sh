@@ -1,4 +1,5 @@
 #!/bin/bash
+# © JFrog Ltd. 2025
 
 echo "Starting port-forwarding for ArgoCD, Quotopia UI, and QuoteOfDay..."
 

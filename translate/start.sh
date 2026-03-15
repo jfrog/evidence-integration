@@ -1,4 +1,5 @@
 #!/bin/bash
+# © JFrog Ltd. 2025
 
 echo "🚀 Starting Translation Service..."
 echo "📦 Installing dependencies..."

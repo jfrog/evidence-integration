@@ -1,3 +1,5 @@
+// © JFrog Ltd. 2025
+
 // Quote of the day functionality
 class QuotopiaApp {
     constructor() {

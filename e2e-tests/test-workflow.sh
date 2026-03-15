@@ -1,4 +1,6 @@
 #!/bin/bash
+# © JFrog Ltd. 2025
+
 set -e
 
 echo "🧪 Testing E2E Workflow Locally"

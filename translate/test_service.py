@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# © JFrog Ltd. 2025
+
 """
 Test script for the translation service
 """
