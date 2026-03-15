@@ -1,3 +1,5 @@
+// © JFrog Ltd. 2025
+
 describe('Quotopia End-to-End Tests', () => {
   const quoteServiceUrl = 'http://localhost:8001'
   const uiServiceUrl = 'http://localhost:8081'

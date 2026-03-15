@@ -1,3 +1,5 @@
+// © JFrog Ltd. 2025
+
 const { defineConfig } = require('cypress')
 const { exec } = require('child_process')
 const { promisify } = require('util')

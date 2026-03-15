@@ -1,4 +1,5 @@
 #!/bin/bash
+# © JFrog Ltd. 2025
 
 # Integration Test Runner for JIRA Helper
 # This script runs integration tests against a real JIRA instance

@@ -1,3 +1,5 @@
+# © JFrog Ltd. 2025
+
 """
 Translation Service Package
 

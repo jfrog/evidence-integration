@@ -1,3 +1,5 @@
+// © JFrog Ltd. 2025
+
 package com.example.quotefday.config;
 
 import io.swagger.v3.oas.models.OpenAPI;

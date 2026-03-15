@@ -1,3 +1,5 @@
+// © JFrog Ltd. 2025
+
 package main
 
 // Constants for JIRA operations

@@ -1,3 +1,5 @@
+# © JFrog Ltd. 2025
+
 """
 Security configuration for the translation service to address vulnerabilities:
 - CVE-2025-47273: setuptools path traversal vulnerability
