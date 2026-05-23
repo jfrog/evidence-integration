@@ -16,6 +16,6 @@
     "report": "node generate-test-report.js"
   },
   "devDependencies": {
-    "cypress": "^13.6.0"
+    "cypress": "^15.15.0"
   }
 }
